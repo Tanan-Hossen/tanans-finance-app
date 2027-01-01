@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg-canvas: #F4F6F9;
+  --bg-surface: #FFFFFF;
+  --bg-nav: #FFFFFF;
+  --bg-elevated: #EEF2F6;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --border-subtle: rgba(15, 23, 42, 0.075);
+  --accent: #059669;
+  --accent-strong: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.11);
+  --expense: #E11D48;
+  --expense-soft: rgba(225, 29, 72, 0.10);
+  --income: #059669;
+  --income-soft: rgba(5, 150, 105, 0.11);
+  --warning: #D97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-nav: 0 -4px 20px rgba(15, 23, 42, 0.06);
+  --chart-tooltip-bg: #FFFFFF;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg-canvas: #0B0F14;
+  --bg-surface: #131A22;
+  --bg-nav: #0E141B;
+  --bg-elevated: #1B2430;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --accent: #10B981;
+  --accent-strong: #34D399;
+  --accent-soft: rgba(16, 185, 129, 0.15);
+  --expense: #FB7185;
+  --expense-soft: rgba(251, 113, 133, 0.14);
+  --income: #34D399;
+  --income-soft: rgba(52, 211, 153, 0.14);
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --shadow-nav: 0 -6px 24px rgba(0, 0, 0, 0.45);
+  --chart-tooltip-bg: #131A22;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clean crisp canvas (no muddy radial wash) */
+.ambient-canvas {
+  background-color: var(--bg-canvas);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+select option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 12px);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px);
+}
+
+/* Generous bottom scroll clearance above the docked bottom navbar */
+.pb-nav-safe {
+  padding-bottom: calc(5.75rem + max(env(safe-area-inset-bottom, 0px), 10px));
+}
+
+@media (min-width: 768px) {
+  .pb-nav-safe {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Crisp Clean Card */
+.app-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+/* Solid Opaque Sticky Header (zero scrolled text bleed-through) */
+.glass-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Solid Opaque Docked Bottom Navigation Bar */
+.glass-nav-pill {
+  background-color: var(--bg-nav);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-nav);
+}
+
+/* Crisp Translucent Controls Over Emerald Hero */
+.hero-glass-btn {
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.hero-glass-logo {
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 16px -4px rgba(4, 47, 46, 0.35);
+}
+
+/* Crisp Solid Sheet / Modal */
+.glass-sheet {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.38);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #065F46 0%, #047857 42%, #0F766E 78%, #134E4A 100%);
+}
+
+:root.dark .hero-gradient {
+  background: linear-gradient(135deg, #064E3B 0%, #065F46 42%, #0F766E 78%, #115E59 100%);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0px;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button {
+  transition: transform 120ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.28);
+}
